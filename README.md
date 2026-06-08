@@ -33,19 +33,19 @@ php traffic_guard.php
 php traffic_guard.php --dry-run
 ```
 
-### `cleanup_since_may.php` — One-Time Cleanup
+### `cleanup.php` — One-Time Cleanup
 
 Scans traffic counters for a date range, finds anomalies over the daily threshold (1TB), displays them in a table, and prompts before deleting.
 
 ```bash
 # Preview (no deletions)
-php cleanup_since_may.php --dry-run --start=2026-05-23
+php cleanup.php --dry-run --start=2026-05-23
 
 # Run for real (prompts before deleting)
-php cleanup_since_may.php --start=2026-05-23
+php cleanup.php --start=2026-05-23
 
 # Custom date range
-php cleanup_since_may.php --dry-run --start=2026-05-01 --end=2026-06-01
+php cleanup.php --dry-run --start=2026-05-01 --end=2026-06-01
 ```
 
 ## Setup
@@ -119,7 +119,7 @@ Notifications go to the helpdesk channel with:
 | File | Purpose |
 |------|---------|
 | `traffic_guard.php` | Hourly delta-based detection cron job |
-| `cleanup_since_may.php` | One-time bulk cleanup with interactive confirmation |
+| `cleanup.php` | Bulk cleanup with interactive confirmation |
 | `config.php` | API credentials, thresholds, Slack webhook |
 | `config.php.example` | Template for config |
 | `snapshot.json` | Runtime state (previous counter values) |

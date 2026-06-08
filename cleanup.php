@@ -1,16 +1,17 @@
 #!/usr/bin/env php
 <?php
 /**
- * One-Time Cleanup: Remove Anomalous Traffic Since May 1st 2025
+ * Splynx Traffic Guard — Bulk Cleanup
  *
- * Run this once to purge the existing bogus traffic counters caused by the
- * NetFlow v9 router upgrade.
+ * Scans traffic counters for a date range and removes anomalous entries
+ * (bogus data caused by NetFlow v9 accounting bugs).
  *
  * Usage:
- *   php cleanup_since_may.php --dry-run     # Preview what would be deleted
- *   php cleanup_since_may.php               # Actually delete the bad counters
+ *   php cleanup.php --dry-run --start=2026-05-23          # Preview
+ *   php cleanup.php --start=2026-05-23                    # Delete (with confirmation)
+ *   php cleanup.php --start=2026-05-01 --end=2026-06-01   # Custom range
  *
- * The main traffic_guard.php will handle ongoing detection after this cleanup.
+ * The main traffic_guard.php handles ongoing detection after this cleanup.
  */
 
 require_once __DIR__ . '/config.php';
