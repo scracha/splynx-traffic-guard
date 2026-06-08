@@ -1,0 +1,11 @@
+# Config contains API keys and Slack webhook
+config.php
+
+# Runtime state
+snapshot.json
+
+# Logs
+*.log
+
+# Test script
+test_api.php

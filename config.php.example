@@ -1,0 +1,32 @@
+<?php
+// ============================================================
+// Splynx Traffic Guard — Configuration
+// ============================================================
+
+// --- Splynx API ---
+$splynxBaseUrl = 'https://your-splynx-instance.example.com/api/2.0';
+$splynxAdminUrl = 'https://your-splynx-instance.example.com';
+$apiKey = 'your_splynx_api_key';
+$apiSecret = 'your_splynx_api_secret';
+
+// --- Slack ---
+// Incoming webhook URL for alert notifications
+$slackWebhookUrl = 'https://hooks.slack.com/services/YOUR/WEBHOOK/URL';
+
+// --- Anomaly Detection ---
+// Absolute daily threshold in bytes (used by cleanup_since_may.php).
+// Default: 1 TB = 1,099,511,627,776 bytes
+$anomalyThresholdBytes = 1099511627776;
+
+// Hourly growth threshold in GB (used by traffic_guard.php).
+// If a service's traffic grows by more than this per hour (scaled by elapsed
+// time between checks), it's flagged as anomalous.
+// Default: 90 GB/hour
+$thresholdPerHourGB = 90;
+
+// Only check services connected to these routers (by router name substring).
+// Leave empty to check ALL services/routers.
+$routerFilter = [];
+
+// --- Logging ---
+$logFile = __DIR__ . '/traffic_guard.log';
