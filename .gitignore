@@ -3,9 +3,12 @@ config.php
 
 # Runtime state
 snapshot.json
+all_code_content.txt
 
 # Logs
 *.log
-
+*.ps1
+payload.json
+*.bak
 # Test script
 test_api.php

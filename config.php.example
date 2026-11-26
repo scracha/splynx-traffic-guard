@@ -14,19 +14,39 @@ $apiSecret = 'your_splynx_api_secret';
 $slackWebhookUrl = 'https://hooks.slack.com/services/YOUR/WEBHOOK/URL';
 
 // --- Anomaly Detection ---
-// Absolute daily threshold in bytes (used by cleanup_since_may.php).
+// Absolute daily threshold in bytes (used by cleanup.php).
 // Default: 1 TB = 1,099,511,627,776 bytes
 $anomalyThresholdBytes = 1099511627776;
 
 // Hourly growth threshold in GB (used by traffic_guard.php).
-// If a service's traffic grows by more than this per hour (scaled by elapsed
-// time between checks), it's flagged as anomalous.
+// Allowed growth = $thresholdPerHourGB * max(elapsed_hours, $minWindowHours).
 // Default: 90 GB/hour
 $thresholdPerHourGB = 90;
 
-// Only check services connected to these routers (by router name substring).
-// Leave empty to check ALL services/routers.
-$routerFilter = [];
+// Minimum comparison window in hours (burst headroom for short cron intervals).
+// At a 15-min cron (0.25h), 0.5h means bursts up to 2x $thresholdPerHourGB/hour
+// are tolerated before triggering. Set to 0.25 for exact 15-min parity.
+$minWindowHours = 0.5;
+
+// --- Exclusions (e.g. fiber customers) ---
+// Specific service IDs to always ignore (checked locally, no API lookup)
+$ignoreServiceIds = [];
+
+// When any of the three rules below are non-empty, traffic_guard.php performs a
+// lazy Splynx API lookup ONLY for services that exceed the threshold (and fails
+// safe without deleting if the lookup fails).
+$ignoreTariffIds = [];
+$ignoreRouterIds = [];
+$ignoreDescriptionKeywords = ['fiber', 'fibre', 'ftth']; // Case-insensitive; [] to disable
+
+// --- Cooldowns ---
+// Minutes after deleting a counter before the same service can be deleted again
+// (alerts only during cooldown; survives midnight)
+$deleteCooldownMinutes = 120;
+
+// Minutes to suppress repeated Slack alerts for the same unverified service
+// during a Splynx API outage
+$unverifiedAlertCooldownMinutes = 120;
 
 // --- Logging ---
 $logFile = __DIR__ . '/traffic_guard.log';
